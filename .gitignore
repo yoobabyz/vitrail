@@ -1,0 +1,6 @@
+.agent/
+out/
+transcripts.tar.gz
+scratch/
+node_modules/
+*.log

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITRAIL — Backlit Stained-Glass Tactics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,1 15,8 8,15 1,8' fill='%23f7c45f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="stage-shell">
+    <canvas id="vitrail-canvas" width="1280" height="720" aria-label="VITRAIL Turn-Based Tactics Board"></canvas>
+  </main>
+
+  <!-- Core deterministic engine & tactics rules loaded first for crisp dossier outline -->
+  <script src="src/engine/random.js"></script>
+  <script src="src/engine/audio.js"></script>
+  <script src="src/systems/grid.js"></script>
+  <script src="src/systems/combos.js"></script>
+  <script src="src/systems/combat.js"></script>
+  <script src="src/systems/ai.js"></script>
+  <script src="src/systems/gameState.js"></script>
+  <!-- Stained-glass renderers, HUD & world-crafted screens -->
+  <script src="src/data/palette.js"></script>
+  <script src="src/render/backdrop.js"></script>
+  <script src="src/render/board.js"></script>
+  <script src="src/render/units.js"></script>
+  <script src="src/render/effects.js"></script>
+  <script src="src/ui/hud.js"></script>
+  <script src="src/ui/screens.js"></script>
+  <!-- Content tables & interactive bootstrap -->
+  <script src="src/data/classes.js"></script>
+  <script src="src/data/maps.js"></script>
+  <script src="src/engine/input.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
