@@ -29,6 +29,7 @@ class VitrailApp {
         mapMedals: { 1: 3, 2: 3, 3: 2, 4: 3, 5: 3, 6: 2, 7: 3 },
         stats: { peakRefraction: 15, refractionCount: 3, coverMisses: 3, elevBonusDmg: 18, shatterKills: 2, losses: 0 },
         refractionBeam: null, forecast: null,
+        shatteredDebris: [{ col: 7, row: 2 }, { col: 6, row: 5 }, { col: 7, row: 4 }, { col: 6, row: 3 }],
         units: this.shotScene.units.filter((u) => u.team === 'player'),
         computeEarnedMedals: () => ({ count: 3, items: [
           { label: 'Zero Wardens Lost', earned: true },
@@ -81,7 +82,7 @@ class VitrailApp {
 
     const scene = this.shotScene || this.buildLiveRenderScene();
     ctx.drawImage(buildBackdropLayer(this.width, this.height, scene.weather.id), 0, 0);
-    renderAtmosphericMotes(ctx, this.width, this.height, this.timeSec);
+    renderAtmosphericMotes(ctx, this.width, this.height, this.timeSec, scene.weather.id);
     renderBoardAndEntities(ctx, scene, this.camera, this.timeSec, {
       onDrawUnit: (c, unit, ux, uy, tile, cam, t) => renderUnitFigure(c, unit, ux, uy, tile, cam, t),
     });
@@ -97,7 +98,7 @@ class VitrailApp {
       round: st.round, defeated: st.defeated, totalEnemies: st.totalEnemies, weather: st.weather,
       cols: st.cols, rows: st.rows, tiles: st.tiles, units: st.units, moveTiles: st.moveTiles, attackTiles: st.attackTiles,
       turnOrder: st.getTurnOrderDisplay(), selectedUnitId: st.selectedUnitId, selectedAbilityIdx: st.selectedAbilityIdx,
-      refractionBeam: st.refractionBeam, forecast: st.forecast, missBanner: st.missBanner, activeAnimation: st.activeAnimation, combatLog: st.combatLog,
+      refractionBeam: st.refractionBeam, forecast: st.forecast, missBanner: st.missBanner, activeAnimation: st.activeAnimation, combatLog: st.combatLog, shatteredDebris: st.shatteredDebris,
     };
   }
 

@@ -18,7 +18,7 @@ class VitrailGameState {
     this.selectedUnitId = null; this.selectedAbilityIdx = 0; this.hoveredTile = null;
     this.moveTiles = []; this.attackTiles = [];
     this.forecast = null; this.refractionBeam = null; this.missBanner = null;
-    this.activeAnimation = null; this.undoSnapshot = null; this.combatLog = [];
+    this.activeAnimation = null; this.undoSnapshot = null; this.combatLog = []; this.shatteredDebris = [];
     this.stats = { peakRefraction: 0, refractionCount: 0, coverMisses: 0, elevBonusDmg: 0, shatterKills: 0, losses: 0 };
   }
 
@@ -35,7 +35,7 @@ class VitrailGameState {
     this.cols = built.cols; this.rows = built.rows; this.tiles = built.tiles; this.units = built.units;
     this.round = 1; this.defeated = 0;
     this.totalEnemies = this.units.filter((u) => u.team === 'enemy').length;
-    this.screen = 'combat'; this.missBanner = null; this.activeAnimation = null; this.undoSnapshot = null;
+    this.screen = 'combat'; this.missBanner = null; this.activeAnimation = null; this.undoSnapshot = null; this.shatteredDebris = [];
     this.combatLog = [
       { tag: 'BRIEF', text: `${def.name} · ${def.objectiveLabel}`, tone: 'gold' },
       { tag: 'TIP', text: 'Aim Prism Shot through Thurifer/Spire (+5 DMG)', tone: 'gold' },
@@ -87,6 +87,7 @@ class VitrailGameState {
     this.selectedUnitId = active.id; this.selectedAbilityIdx = active.cls === 'arbalest' ? 1 : 0;
     this.undoSnapshot = null; this.forecast = null; this.refractionBeam = null;
     this.refreshUnitCoverBadges();
+    computeEnemyIntents(this);
     if (active.team === 'player') this.recomputeHighlights();
     else { this.moveTiles = []; this.attackTiles = []; }
   }
@@ -161,7 +162,7 @@ class VitrailGameState {
     active.facing = col >= active.col ? 1 : -1;
     active.col = col; active.row = row; active.ap = Math.max(0, active.ap - 1); active.movedThisTurn = true;
     this.missBanner = null; vitrailAudio.playStep();
-    this.refreshUnitCoverBadges(); this.recomputeHighlights();
+    this.refreshUnitCoverBadges(); computeEnemyIntents(this); this.recomputeHighlights();
     return true;
   }
 
@@ -171,7 +172,7 @@ class VitrailGameState {
     if (!u || !u.active) return false;
     Object.assign(u, { col: this.undoSnapshot.col, row: this.undoSnapshot.row, ap: this.undoSnapshot.ap, facing: this.undoSnapshot.facing, movedThisTurn: false });
     this.undoSnapshot = null; vitrailAudio.playSelect();
-    this.refreshUnitCoverBadges(); this.recomputeHighlights();
+    this.refreshUnitCoverBadges(); computeEnemyIntents(this); this.recomputeHighlights();
     return true;
   }
 
@@ -232,7 +233,7 @@ class VitrailGameState {
         if (result.forecast.elevDiff > 0) this.stats.elevBonusDmg += 4;
         if (result.shatterKill) this.stats.shatterKills++;
         if (result.fractureOutcome !== 'none') vitrailAudio.playCrack();
-        if (result.killed) this.defeated++;
+        if (result.killed) { this.defeated++; this.shatteredDebris.push({ col: target.col, row: target.row }); }
         this.activeAnimation = { kind: result.forecast.refractPath ? 'refract_hit' : 'hit', from: { col: active.col, row: active.row }, relay: result.forecast.refractPath ? result.forecast.refractPath.relay : null, to: { col: target.col, row: target.row }, dmg: result.forecast.finalDmg, timer: 0.75 };
       } else {
         vitrailAudio.playMissDeflect();

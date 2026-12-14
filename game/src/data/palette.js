@@ -1,33 +1,33 @@
 // Locked VITRAIL stained-glass & cathedral lighting palette, isometric projection, and lead-came craft helpers.
 
+const FONT_UI = '"Segoe UI", system-ui, sans-serif';
+const FONT_SERIF = 'Georgia, serif';
+
 const VITRAIL_PALETTE = {
-  obsidian: '#121520', obsidianDeep: '#080a10', leadCame: '#191d28', leadCameDark: '#0b0e15',
-  leadSpecular: 'rgba(176, 192, 224, 0.36)', leadWarmHighlight: 'rgba(255, 238, 196, 0.34)',
-  slate: '#232b3d', slateDark: '#141a26', gold: '#f7c45f', goldBright: '#ffebb3', goldDeep: '#b87a1e',
-  brass: '#c4964c', brassDark: '#6e4e21', cobalt: '#2f72ba', cobaltBright: '#58a3eb', cobaltDeep: '#183a66',
-  verdigris: '#3b947e', verdigrisBright: '#66c7ae', verdigrisDeep: '#1d5245',
-  ochre: '#c48e54', ochreBright: '#e8bc80', ochreDeep: '#784e24',
-  carmine: '#df3f50', carmineBright: '#ff6678', carmineDeep: '#841b29',
-  alabaster: '#f8f2e4', alabasterDim: '#cfc2a6',
+  obsidian: '#111522', obsidianDeep: '#070911', leadCame: '#191e2c', leadCameDark: '#0a0d15',
+  leadSpecular: 'rgba(196, 214, 246, 0.44)', leadWarmHighlight: 'rgba(255, 240, 198, 0.42)',
+  slate: '#232c40', slateDark: '#131926', gold: '#f7c45f', goldBright: '#ffefb8', goldDeep: '#b87a1e',
+  brass: '#cc9c50', brassDark: '#6e4e21', cobalt: '#347cd0', cobaltBright: '#66b2ff', cobaltDeep: '#183c6b',
+  verdigris: '#3ea189', verdigrisBright: '#72dbbf', verdigrisDeep: '#1c5448',
+  ochre: '#cf9554', ochreBright: '#f2c888', ochreDeep: '#7d5022',
+  carmine: '#e64256', carmineBright: '#ff7082', carmineDeep: '#841b29',
+  alabaster: '#faf4e6', alabasterDim: '#d4c6a8',
 };
 
 const TILE_MATERIALS = {
-  cobalt: { dimShards: ['#305a91','#264978','#3c6ca8','#203d66'], litShards: ['#4b90db','#3675bd','#66a8ed','#2b5fa1'], underGlow: 'rgba(255, 198, 108, 0.26)', label: 'Glass Nave' },
-  verdigris: { dimShards: ['#2d6d61','#24594f','#388274','#1d4941'], litShards: ['#50ba9f','#38967f','#6dd4ba','#2b7362'], underGlow: 'rgba(255, 212, 128, 0.30)', label: 'Verdigris Terrace' },
-  ochre: { dimShards: ['#8a6335','#704f29','#9e7440','#5c4020'], litShards: ['#dea558','#c4873c','#f0bf75','#9e682a'], underGlow: 'rgba(255, 216, 126, 0.38)', label: 'Ochre Bridge' },
-  sanctum: { dimShards: ['#997132','#7d5b26','#b0843c','#694b1d'], litShards: ['#f2c464','#d69f3c','#ffdc8a','#b57e24'], underGlow: 'rgba(255, 224, 140, 0.48)', label: 'Sanctum Glass' },
-  canal: { dimShards: ['#1c4987','#153a6e','#265ca3','#102e59'], litShards: ['#2863ad','#1c4b8a','#3578c9','#163b70'], underGlow: 'rgba(105, 175, 245, 0.30)', label: 'Sapphire Canal' },
-  chasm: { dimShards: ['#0d101c','#090b14','#111524','#070910'], litShards: ['#0d101c','#090b14','#111524','#070910'], underGlow: 'rgba(247, 196, 95, 0.05)', label: 'Shattered Chasm' },
+  cobalt: { dimShards: ['#3669ad','#2a538c','#467ec4','#224473'], litShards: ['#5aa4f2','#4085d4','#7ac0ff','#2f6ab5'], underGlow: 'rgba(255, 206, 118, 0.34)', label: 'Glass Nave' },
+  verdigris: { dimShards: ['#328070','#27665a','#409684','#1e5248'], litShards: ['#5cd4b6','#40ad93','#80ebd0','#2e8571'], underGlow: 'rgba(130, 238, 206, 0.36)', label: 'Verdigris Terrace' },
+  ochre: { dimShards: ['#9e713b','#80592c','#b58347','#664621'], litShards: ['#f2b863','#d69740','#ffd48a','#b37428'], underGlow: 'rgba(255, 222, 134, 0.46)', label: 'Ochre Bridge' },
+  sanctum: { dimShards: ['#b08238','#91692a','#c99844','#75531f'], litShards: ['#ffd46e','#e6ab3e','#ffea9c','#c48824'], underGlow: 'rgba(255, 234, 152, 0.56)', label: 'Sanctum Glass' },
+  canal: { dimShards: ['#1e569e','#164380','#2a6ec2','#113566'], litShards: ['#3278cf','#225da8','#4a96eb','#1a4987'], underGlow: 'rgba(118, 196, 255, 0.42)', label: 'Sapphire Canal' },
+  chasm: { dimShards: ['#0c0f1a','#080a12','#101422','#06080e'], litShards: ['#0c0f1a','#080a12','#101422','#06080e'], underGlow: 'rgba(255, 162, 66, 0.16)', label: 'Shattered Chasm' },
 };
 
 const DEFAULT_CAMERA = { tileW: 102, tileH: 51, elevH: 20, slabH: 22, originX: 468, originY: 174, zoom: 1 };
 
 function isoProject(col, row, elev, cam) {
   const c = cam || DEFAULT_CAMERA;
-  return {
-    x: c.originX + (col - row) * (c.tileW * c.zoom * 0.5),
-    y: c.originY + (col + row) * (c.tileH * c.zoom * 0.5) - elev * (c.elevH * c.zoom),
-  };
+  return { x: c.originX + (col - row) * (c.tileW * c.zoom * 0.5), y: c.originY + (col + row) * (c.tileH * c.zoom * 0.5) - elev * (c.elevH * c.zoom) };
 }
 
 function isoDiamondPoints(cx, cy, tileW, tileH) {
@@ -41,26 +41,42 @@ function tracePolygon(ctx, pts) {
   ctx.closePath();
 }
 
+function makeLinGrad(ctx, x0, y0, x1, y1, stops) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  for (const [t, col] of stops) g.addColorStop(t, col);
+  return g;
+}
+
+function makeRadGrad(ctx, x0, y0, r0, x1, y1, r1, stops) {
+  const g = ctx.createRadialGradient(x0, y0, r0, x1, y1, r1);
+  for (const [t, col] of stops) g.addColorStop(t, col);
+  return g;
+}
+
+function drawText(ctx, text, x, y, font, fill, align, maxW) {
+  ctx.font = font; ctx.fillStyle = fill;
+  if (align) ctx.textAlign = align;
+  if (maxW) ctx.fillText(text, x, y, maxW); else ctx.fillText(text, x, y);
+}
+
 function drawLeadPlaque(ctx, x, y, w, h, opts) {
-  const o = opts || {}, cut = o.cut ?? 8, border = o.border || VITRAIL_PALETTE.brass;
-  const octagon = (ox, oy, ow, oh, c) => [
+  const P = VITRAIL_PALETTE, o = opts || {}, cut = o.cut ?? 8, border = o.border || P.brass;
+  const oct = (ox, oy, ow, oh, c) => [
     { x: ox + c, y: oy }, { x: ox + ow - c, y: oy }, { x: ox + ow, y: oy + c }, { x: ox + ow, y: oy + oh - c },
     { x: ox + ow - c, y: oy + oh }, { x: ox + c, y: oy + oh }, { x: ox, y: oy + oh - c }, { x: ox, y: oy + c },
   ];
   ctx.save();
-  tracePolygon(ctx, octagon(x, y, w, h, cut));
-  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 16; }
-  const grad = ctx.createLinearGradient(x, y, x, y + h);
-  grad.addColorStop(0, o.fillTop || 'rgba(26, 33, 49, 0.94)');
-  grad.addColorStop(1, o.fillBot || 'rgba(13, 17, 27, 0.96)');
-  ctx.fillStyle = grad; ctx.fill(); ctx.shadowBlur = 0;
-  ctx.lineWidth = 3.2; ctx.strokeStyle = VITRAIL_PALETTE.leadCameDark; ctx.stroke();
+  tracePolygon(ctx, oct(x, y, w, h, cut));
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 18; }
+  ctx.fillStyle = makeLinGrad(ctx, x, y, x, y + h, [[0, o.fillTop || 'rgba(26, 35, 54, 0.94)'], [1, o.fillBot || 'rgba(12, 16, 27, 0.97)']]);
+  ctx.fill(); ctx.shadowBlur = 0;
+  ctx.lineWidth = 3.2; ctx.strokeStyle = P.leadCameDark; ctx.stroke();
 
-  tracePolygon(ctx, octagon(x + 1.5, y + 1.5, w - 3, h - 3, cut));
-  ctx.lineWidth = 1.2; ctx.strokeStyle = border; ctx.stroke();
+  tracePolygon(ctx, oct(x + 1.5, y + 1.5, w - 3, h - 3, cut));
+  ctx.lineWidth = 1.25; ctx.strokeStyle = border; ctx.stroke();
 
   ctx.beginPath(); ctx.moveTo(x + cut + 3, y + 2.5); ctx.lineTo(x + w - cut - 3, y + 2.5);
-  ctx.strokeStyle = 'rgba(255, 240, 200, 0.25)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255, 242, 204, 0.30)'; ctx.lineWidth = 1; ctx.stroke();
 
   ctx.fillStyle = border;
   for (const [rx, ry] of [[x + cut + 4, y + 6], [x + w - cut - 4, y + 6], [x + cut + 4, y + h - 6], [x + w - cut - 4, y + h - 6]]) {
