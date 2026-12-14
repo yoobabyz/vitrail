@@ -15,15 +15,16 @@ class VitrailAudio {
 
   toggleMute() { this.muted = !this.muted; return this.muted; }
 
-  playTone(f0, f1, dur, type, peak, delay) {
+  playTone(freqStart, freqEnd, dur, type, gainPeak, delay) {
     const ctx = this.ensureContext();
     if (!ctx) return;
-    const t0 = ctx.currentTime + (delay || 0), osc = ctx.createOscillator(), gain = ctx.createGain();
+    const t0 = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = type || 'sine';
-    osc.frequency.setValueAtTime(f0, t0);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+    osc.frequency.setValueAtTime(freqStart, t0);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
     gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.linearRampToValueAtTime(peak || 0.12, t0 + 0.012);
+    gain.gain.linearRampToValueAtTime(gainPeak || 0.12, t0 + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(t0); osc.stop(t0 + dur + 0.02);

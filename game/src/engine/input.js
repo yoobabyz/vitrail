@@ -107,9 +107,9 @@ function handleAtlasClick(app, x, y) {
 }
 
 function handleResultClick(app, x, y) {
-  const st = app.state, x0 = 616, btnY = 580;
-  if (y < btnY || y > btnY + 64) return;
-  if (x >= x0 + 26 && x <= x0 + 276) st.loadMap(st.screen === 'victory' ? Math.min(18, st.currentMapNum + 1) : st.currentMapNum);
-  else if (x >= x0 + 290 && x <= x0 + 446) st.loadMap(st.currentMapNum);
-  else if (x >= x0 + 460 && x <= x0 + 616) st.screen = 'atlas';
+  const st = app.state, x0 = (1280 - 820) * 0.5, btnY = 532;
+  if (y < btnY || y > btnY + 66) return;
+  if (x >= x0 + 40 && x <= x0 + 356) st.loadMap(st.screen === 'victory' ? Math.min(18, st.currentMapNum + 1) : st.currentMapNum);
+  else if (x >= x0 + 372 && x <= x0 + 570) st.loadMap(st.currentMapNum);
+  else if (x >= x0 + 586 && x <= x0 + 780) st.screen = 'atlas';
 }

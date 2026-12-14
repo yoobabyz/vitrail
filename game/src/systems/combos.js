@@ -10,7 +10,8 @@ function collectPrismRelays(state, attacker) {
   for (const u of state.units) {
     if (u.hp <= 0 || u.id === attacker.id || u.team !== attacker.team) continue;
     if (u.prismStance || u.cls === 'thurifer' || u.cls === 'rosewarden') {
-      relays.push({ col: u.col, row: u.row, kind: u.prismStance ? 'stance' : 'ally', label: WARDEN_CLASSES[u.cls] ? WARDEN_CLASSES[u.cls].short : u.name, unitId: u.id });
+      const short = WARDEN_CLASSES[u.cls] ? WARDEN_CLASSES[u.cls].short : u.name;
+      relays.push({ col: u.col, row: u.row, kind: u.prismStance ? 'stance' : 'ally', label: short, unitId: u.id });
     }
   }
   return relays;

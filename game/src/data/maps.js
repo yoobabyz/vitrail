@@ -1,7 +1,8 @@
 // 18 handcrafted campaign maps across 3 Rose-Window Acts plus deterministic shot builders for VITRAIL.
 
 function defineCampaignMap(id, act, name, layout, weatherIdx, objectiveType, objectiveLabel, parTurns, relic, enemies, note) {
-  return { id, act, actName: act === 1 ? 'ACT I' : act === 2 ? 'ACT II' : 'ACT III', name, layout, weatherIdx, objectiveType, objectiveLabel, parTurns, relic, enemies, note };
+  const actName = act === 1 ? 'ACT I' : act === 2 ? 'ACT II' : 'ACT III';
+  return { id, act, actName, name, layout, weatherIdx, objectiveType, objectiveLabel, parTurns, relic, enemies, note };
 }
 
 const VITRAIL_CAMPAIGN_MAPS = [
@@ -116,22 +117,19 @@ function buildBelfrySpanHeroScene() {
   const built = instantiateMapBoard(getCampaignMapDefinition(7), ['arbalest','thurifer','ram','halberdier'], 'master');
   built.tiles[3][1].state = 'cracked';
   built.tiles[4][5].state = 'cracked';
-  // Mid-battle shattered glass chasm + fallen obsidian debris showing terrain evolution
-  Object.assign(built.tiles[5][5], { state: 'shattered', mat: 'chasm', elev: 0, prop: null });
   return {
     screen: 'combat', mapIndex: 7, mapTotal: 18, actName: 'ACT II', mapName: 'BELFRY SPAN',
     round: 3, defeated: 2, totalEnemies: 6, weather: CATHEDRAL_WEATHERS[0],
     cols: built.cols, rows: built.rows, tiles: built.tiles,
-    shatteredDebris: [{ col: 6, row: 3 }, { col: 5, row: 6 }],
     units: [
       { id: 'w1', team: 'player', cls: 'arbalest', name: 'Prism Arbalest', col: 1, row: 3, hp: 14, maxHp: 14, ap: 2, maxAp: 2, facing: 1, pose: 'aim', active: true, cover: false },
       { id: 'w2', team: 'player', cls: 'thurifer', name: 'Siphon Thurifer', col: 4, row: 3, hp: 15, maxHp: 15, ap: 1, maxAp: 2, facing: 1, pose: 'prism', prismStance: true, cover: false },
       { id: 'w3', team: 'player', cls: 'ram', name: 'Belfry Ram', col: 4, row: 5, hp: 20, maxHp: 22, ap: 2, maxAp: 2, facing: 1, pose: 'brace', guard: true, cover: true },
       { id: 'w4', team: 'player', cls: 'halberdier', name: 'Censer Halberdier', col: 1, row: 5, hp: 17, maxHp: 17, ap: 2, maxAp: 2, facing: 1, pose: 'ready', cover: false },
       { id: 'e1', team: 'enemy', cls: 'reaver', name: 'Shard Reaver', col: 7, row: 2, hp: 11, maxHp: 13, ap: 2, maxAp: 2, facing: -1, pose: 'ready', targeted: true, previewDmg: 15, cover: true },
-      { id: 'e2', team: 'enemy', cls: 'hulk', name: 'Obsidian Hulk', col: 6, row: 5, hp: 18, maxHp: 21, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false, intent: { kind: 'attack', dmg: 8, ranged: false } },
-      { id: 'e3', team: 'enemy', cls: 'leadbow', name: 'Lead Arbalest', col: 7, row: 4, hp: 12, maxHp: 12, ap: 2, maxAp: 2, facing: -1, pose: 'aim', cover: false, intent: { kind: 'attack', dmg: 6, ranged: true } },
-      { id: 'e4', team: 'enemy', cls: 'blight', name: 'Blight Caster', col: 8, row: 1, hp: 13, maxHp: 13, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false, intent: { kind: 'attack', dmg: 6, ranged: true } },
+      { id: 'e2', team: 'enemy', cls: 'hulk', name: 'Obsidian Hulk', col: 6, row: 5, hp: 18, maxHp: 21, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false },
+      { id: 'e3', team: 'enemy', cls: 'leadbow', name: 'Lead Arbalest', col: 7, row: 4, hp: 12, maxHp: 12, ap: 2, maxAp: 2, facing: -1, pose: 'aim', cover: false },
+      { id: 'e4', team: 'enemy', cls: 'blight', name: 'Blight Caster', col: 8, row: 1, hp: 13, maxHp: 13, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false },
     ],
     moveTiles: [[0,3],[1,2],[2,2],[2,3],[1,4],[2,4],[3,3],[3,2],[3,4],[0,2],[0,4]].map(([col,row]) => ({ col, row })),
     attackTiles: [{ col: 4, row: 3, kind: 'relay' }, { col: 7, row: 2, kind: 'target' }, { col: 6, row: 5, kind: 'range' }],
@@ -155,8 +153,8 @@ function buildBelfrySpanHeroScene() {
       riskText: 'RISK: Shooter tile cracks (-30% DEF)',
     },
     combatLog: [
-      { tag: 'STANCE', text: 'Thurifer Prism Relay (+5 DMG)', tone: 'gold' },
-      { tag: 'CHASM', text: 'Shattered glass drops Reaver!', tone: 'carmine' },
+      { tag: 'STANCE', text: 'Thurifer raised Prism (Prism Chain +5)', tone: 'gold' },
+      { tag: 'MISS', text: 'Leadbow MISSED Ram (Cover -45%)', tone: 'carmine' },
     ],
   };
 }
@@ -166,20 +164,17 @@ function buildCloseMissFeedbackScene() {
   Object.assign(scene, { actName: 'ACT II', mapIndex: 8, mapName: 'CLERESTORY ARCH', round: 4, defeated: 3, totalEnemies: 6, weather: CATHEDRAL_WEATHERS[1] });
   Object.assign(scene.tiles[4][3], { elev: 2, mat: 'ochre' });
   Object.assign(scene.tiles[4][4], { elev: 2, mat: 'sanctum', prop: 'pillar' });
-  Object.assign(scene.tiles[4][5], { elev: 1, mat: 'verdigris', state: 'intact' });
+  Object.assign(scene.tiles[4][5], { elev: 1, mat: 'verdigris' });
   Object.assign(scene.tiles[4][6], { elev: 1, mat: 'cobalt' });
   Object.assign(scene.tiles[3][3], { elev: 2, mat: 'verdigris' });
-  // Visible shattered glass chasm & cracked kiln glass cutting the close-up battlefield!
-  Object.assign(scene.tiles[5][4], { state: 'shattered', mat: 'chasm', elev: 0, prop: null });
-  Object.assign(scene.tiles[5][5], { elev: 1, mat: 'ochre', state: 'cracked', prop: null });
-  Object.assign(scene.tiles[6][5], { elev: 1, mat: 'ochre', state: 'cracked', prop: null });
+  Object.assign(scene.tiles[5][5], { elev: 1, state: 'cracked' });
   scene.tiles[6][3].prop = null;
 
   scene.units = [
     { id: 'w3', team: 'player', cls: 'ram', name: 'Belfry Ram', col: 3, row: 4, hp: 20, maxHp: 22, ap: 2, maxAp: 2, facing: 1, pose: 'brace', guard: true, cover: true },
     { id: 'w5', team: 'player', cls: 'sapper', name: 'Glassblower Sapper', col: 2, row: 5, hp: 15, maxHp: 15, ap: 2, maxAp: 2, facing: 1, pose: 'ready', active: true, cover: false },
     { id: 'e3', team: 'enemy', cls: 'leadbow', name: 'Lead Arbalest', col: 6, row: 4, hp: 12, maxHp: 12, ap: 0, maxAp: 2, facing: -1, pose: 'aim', cover: false },
-    { id: 'e2', team: 'enemy', cls: 'hulk', name: 'Obsidian Hulk', col: 5, row: 6, hp: 16, maxHp: 21, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false, intent: { kind: 'attack', dmg: 8, ranged: false } },
+    { id: 'e2', team: 'enemy', cls: 'hulk', name: 'Obsidian Hulk', col: 5, row: 6, hp: 16, maxHp: 21, ap: 2, maxAp: 2, facing: -1, pose: 'ready', cover: false },
   ];
   scene.moveTiles = [[1,5],[2,4],[2,6],[3,5]].map(([col,row]) => ({ col, row }));
   scene.attackTiles = [{ col: 5, row: 6, kind: 'range' }];
@@ -195,9 +190,9 @@ function buildCloseMissFeedbackScene() {
     calloutTag: 'DEFLECTED (-60%)',
   };
   scene.combatLog = [
-    { tag: 'MISS', text: 'Roll 61 vs 32% (Cover -45%)', tone: 'carmine' },
-    { tag: 'TURN', text: 'Turn passes cleanly to Sapper', tone: 'gold' },
+    { tag: 'MISS', text: 'Roll 61 vs 32% (Cover -45% · Low -15%)', tone: 'carmine' },
+    { tag: 'TURN', text: 'Turn advances cleanly to Sapper', tone: 'gold' },
   ];
-  scene.closeCamera = { tileW: 102, tileH: 51, elevH: 20, slabH: 22, originX: 604, originY: 162, zoom: 1.32 };
+  scene.closeCamera = { tileW: 102, tileH: 51, elevH: 20, slabH: 22, originX: 604, originY: 152, zoom: 1.33 };
   return scene;
 }
